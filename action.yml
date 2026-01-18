@@ -1,0 +1,20 @@
+name: "Max Review"
+description: "Revisa Pull Requests usando Ollama local"
+inputs:
+  model:
+    description: "Modelo Ollama"
+    required: false
+    default: "qwen2.5-coder:7b"
+  ollama_url:
+    description: "URL do Ollama"
+    required: false
+    default: "http://localhost:11434"
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        bash "${{ github.action_path }}/review.sh" \
+          "${{ inputs.ollama_url }}" \
+          "${{ inputs.model }}"
